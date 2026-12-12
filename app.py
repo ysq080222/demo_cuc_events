@@ -85,6 +85,8 @@ def signup(activity_id):
             flash("报名失败：姓名、学号、学院都不能为空！", "error")
         elif len(student_id) != 11 or not student_id.isdigit():
             flash("报名失败：学号应为11位数字（中传学号规则）", "error")
+        elif not student_id.startswith(("20","21")):
+            flash("报名失败：学号必须以20或21开头!", "error")   
         else:
             signups = load_json(SIGNUP_FILE, [])
             dup = [s for s in signups
